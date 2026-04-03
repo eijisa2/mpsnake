@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>The Battle of the Pythons</title>
+    <link rel="stylesheet" href="/client/static/styles.css" />
+  </head>
+  <body>
+    <div class="aurora"></div>
+    <div class="name-overlay" id="name-overlay">
+      <div class="overlay-card">
+        <h2>Choose Your Pilot Name</h2>
+        <p>Claim a codename before entering the arena. Max 24 characters.</p>
+        <form id="name-form">
+          <input id="name-input" type="text" maxlength="24" placeholder="e.g. Venom Vanguard" autofocus />
+          <button type="submit">Enter Arena</button>
+        </form>
+      </div>
+    </div>
+    <main class="app-shell">
+      <header class="hero">
+        <h1>The Battle of the Pythons</h1>
+        <div class="header-meta">
+          <div class="timer" id="timer">00:00</div>
+        </div>
+      </header>
+      <section class="game-layout">
+        <div class="game-wrapper">
+          <canvas id="board"></canvas>
+          <div class="status-chip" id="status">Awaiting connection…</div>
+        </div>
+        <aside class="hud">
+          <div class="hud-card leaderboard">
+            <h2>Hall of Venom</h2>
+            <ol id="leaderboard"></ol>
+          </div>
+          <div class="hud-card">
+            <h2>Pilots Online</h2>
+            <ul id="player-list"></ul>
+          </div>
+          <div class="hud-card controls">
+            <h2>Controls</h2>
+            <div class="control-grid">
+              <div></div>
+              <button class="control-btn" data-direction="up">▲</button>
+              <div></div>
+              <button class="control-btn" data-direction="left">◀</button>
+              <button class="control-btn" data-direction="down">▼</button>
+              <button class="control-btn" data-direction="right">▶</button>
+            </div>
+            <p class="hint"></p>
+            <button id="respawn-btn" class="respawn-btn" disabled>Re-enter Arena</button>
+          </div>
+          <details class="hud-card rules-card" id="rules-card">
+            <summary>Rules</summary>
+            <div class="rules-body">
+              <ul class="rules-list">
+                <li>Guide your neon python with arrow keys, WASD, or the touch panel.</li>
+                <li>Tap the arrows on mobile or use your keyboard on desktop.</li>
+                <li>Eat glowing orbs to grow and increase your score.</li>
+                <li>Special orbs appear after 8–10 regular eats and vanish after ~10 seconds.</li>
+                <li>Blue orb: +2 points. Purple orb: +5 points.</li>
+                <li>Red orb is poison — instant elimination.</li>
+                <li>Collide with walls or other snakes and you’ll vaporize.</li>
+                <li>When you die, hit “Re-enter Arena” to spawn instantly with a fresh tail.</li>
+              </ul>
+            </div>
+          </details>
+        </aside>
+      </section>
+    </main>
+    <script src="/client/static/app.js"></script>
+  </body>
+</html>
